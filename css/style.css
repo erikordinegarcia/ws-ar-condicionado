@@ -290,6 +290,10 @@ body.menu-open { overflow: hidden; }
 }
 .about__panel::before { content: ''; position: absolute; inset: 22px; border-radius: 30px; border: 2px dashed rgba(21, 101, 216, 0.25); }
 .about__panel img { width: 72%; position: relative; }
+/* Sobre com foto ocupando o quadro inteiro */
+.about__panel--photo { aspect-ratio: 4 / 5; background: var(--ice); }
+.about__panel--photo::before { display: none; }
+.about__panel--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .about__content h2 { margin-bottom: 20px; }
 .about__content h2 em { font-style: normal; color: var(--primary); }
 .about__content p { color: var(--text-light); margin-bottom: 16px; }
