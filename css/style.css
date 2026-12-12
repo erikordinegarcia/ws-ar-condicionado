@@ -239,6 +239,29 @@ body.menu-open { overflow: hidden; }
 .hero__badge span { display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.3; color: var(--text-light); }
 .hero__badge strong { font-family: var(--font-display); font-size: 0.92rem; color: var(--ink); }
 
+/* foto ocupando a metade direita inteira (computador) */
+@media (min-width: 961px) {
+  .hero { min-height: 740px; display: flex; align-items: center; padding-bottom: 70px; }
+  .hero > .container { width: 100%; }
+  .hero__inner { position: static; grid-template-columns: 1fr 1fr; }
+  .hero__content { position: relative; z-index: 2; padding-right: 24px; }
+  .hero__pill { font-size: clamp(1.5rem, 2.4vw, 2.6rem); }
+  .hero__big { font-size: clamp(2rem, 3.5vw, 3.6rem); white-space: nowrap; }
+  .hero__media { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 1; }
+  .hero__media::before {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, #E6F0FC 0%, rgba(230, 240, 252, 0.6) 40%, rgba(230, 240, 252, 0) 100%);
+  }
+  .hero__media::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; z-index: 1;
+    background: linear-gradient(90deg, transparent, var(--sky)); box-shadow: 0 0 14px rgba(63, 163, 242, 0.8);
+  }
+  .hero__ring { display: none; }
+  .hero__image { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; object-position: 45% 30%; }
+  .hero__badge { left: 48px; bottom: 90px; z-index: 2; }
+  .hero__swoosh--two { display: none; }
+}
+
 /* -----------------------------------------------------------------
    7. DIFERENCIAIS
    ----------------------------------------------------------------- */
@@ -302,6 +325,9 @@ body.menu-open { overflow: hidden; }
 }
 .service-card__media::after { content: ''; position: absolute; width: 140%; height: 70%; bottom: -45%; left: -20%; border-top: 3px solid rgba(255, 255, 255, 0.35); border-radius: 50%; }
 .service-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.service-card__media--photo::after { display: none; }
+.service-card__media--photo img { transition: transform 0.6s var(--ease); }
+.service-card:hover .service-card__media--photo img { transform: scale(1.04); }
 .service-card__icon { width: 76px; height: 76px; fill: none; stroke: var(--white); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .service-card__body { display: flex; flex-direction: column; flex: 1; padding: 26px 24px 24px; }
 .service-card__body h3 { font-size: 1.35rem; margin-bottom: 8px; }
@@ -504,6 +530,7 @@ body.menu-open { overflow: hidden; }
   .section-heading { margin-bottom: 36px; }
   .services__grid, .process__timeline, .pmoc__list { grid-template-columns: 1fr; }
   .pmoc__intro .btn { width: 100%; }
+  .testimonials__more .btn { white-space: normal; text-align: center; max-width: 100%; }
 
   .reviews__summary { text-align: left; }
   .reviews__grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 16px; scrollbar-width: none; }
